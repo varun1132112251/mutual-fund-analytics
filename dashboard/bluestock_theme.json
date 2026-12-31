@@ -1,0 +1,49 @@
+{
+  "name": "Bluestock Fintech Theme",
+  "dataColors": [
+    "#0F62FE",
+    "#00C49F",
+    "#1D2B4F",
+    "#FF8042",
+    "#6F42C1",
+    "#00A3E0",
+    "#F5B700",
+    "#E04F5F"
+  ],
+  "background": "#F8FAFC",
+  "foreground": "#0F172A",
+  "tableAccent": "#0F62FE",
+  "good": "#00C49F",
+  "neutral": "#F5B700",
+  "bad": "#E04F5F",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "color": "#1D2B4F"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Bold",
+      "fontSize": 28,
+      "color": "#0F62FE"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#1D2B4F"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#334155"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E2E8F0" } }, "radius": 8 }]
+      }
+    }
+  }
+}

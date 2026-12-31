@@ -1,3 +1,4 @@
+"""Fetch historical live NAV data for selected mutual fund schemes from api.mfapi.in."""
 import os
 import requests
 import pandas as pd
@@ -15,6 +16,7 @@ SCHEMES = {
 }
 
 def fetch_scheme_nav(scheme_name, scheme_code):
+    """Download NAV history for a single AMFI scheme code and save it to data/raw."""
     url = f"https://api.mfapi.in/mf/{scheme_code}"
     print(f"Fetching {scheme_name} ({scheme_code})...")
     

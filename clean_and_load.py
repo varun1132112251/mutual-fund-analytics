@@ -1,3 +1,4 @@
+"""Clean raw mutual fund datasets and load them into the SQLite star schema."""
 from pathlib import Path
 import pandas as pd
 from sqlalchemy import create_engine, text
@@ -9,6 +10,7 @@ DB_PATH = "bluestock_mf.db"
 
 
 def clean_nav_history() -> pd.DataFrame:
+    """Clean raw NAV history, forward-fill missing values, and export CSV."""
     df = pd.read_csv(RAW_DIR / "nav_history.csv")
     df["amfi_code"] = df["amfi_code"].astype(str).str.strip()
     df["date"] = pd.to_datetime(df["date"], errors="coerce")
@@ -23,6 +25,7 @@ def clean_nav_history() -> pd.DataFrame:
 
 
 def clean_investor_transactions() -> pd.DataFrame:
+    """Standardize transaction types and KYC statuses, filter invalid rows, and export CSV."""
     df = pd.read_csv(RAW_DIR / "investor_transactions.csv")
     df["amfi_code"] = df["amfi_code"].astype(str).str.strip()
     df["transaction_date"] = pd.to_datetime(df["transaction_date"], errors="coerce")
@@ -57,6 +60,7 @@ def clean_investor_transactions() -> pd.DataFrame:
 
 
 def clean_scheme_performance() -> pd.DataFrame:
+    """Validate returns and expense ratios, flag anomalies, and export processed CSV."""
     df = pd.read_csv(RAW_DIR / "scheme_performance.csv")
     df["amfi_code"] = df["amfi_code"].astype(str).str.strip()
     return_cols = ["return_1yr_pct", "return_3yr_pct", "return_5yr_pct"]
@@ -78,6 +82,7 @@ def clean_scheme_performance() -> pd.DataFrame:
 
 
 def build_dim_date(*date_series: pd.Series) -> pd.DataFrame:
+    """Build and export the date dimension table from provided date columns."""
     combined = pd.concat([pd.to_datetime(s, errors="coerce") for s in date_series]).dropna().unique()
     d = pd.DataFrame({"dt": pd.to_datetime(combined)}).sort_values("dt")
     d["date_key"] = d["dt"].dt.strftime("%Y-%m-%d")
@@ -93,6 +98,7 @@ def build_dim_date(*date_series: pd.Series) -> pd.DataFrame:
 
 
 def load_to_sqlite() -> None:
+    """Create the SQLite database from schema.sql, load all tables, and verify row counts."""
     nav_df = clean_nav_history()
     tx_df = clean_investor_transactions()
     perf_df = clean_scheme_performance()

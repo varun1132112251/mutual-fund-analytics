@@ -1,3 +1,4 @@
+"""Inspect raw CSV datasets and validate AMFI scheme codes across files."""
 import os
 import glob
 import pandas as pd
@@ -5,6 +6,7 @@ import pandas as pd
 RAW_DATA_DIR = "data/raw"
 
 def load_and_inspect_csvs():
+    """Load all CSV files from data/raw and print shape, types, samples, and missing counts."""
     csv_files = glob.glob(os.path.join(RAW_DATA_DIR, "*.csv"))
     dataframes = {}
 
@@ -40,6 +42,7 @@ def load_and_inspect_csvs():
     return dataframes
 
 def explore_fund_master(df):
+    """Display unique values for key categorical columns in the fund master dataset."""
     print("\n" + "="*50)
     print("EXPLORING FUND MASTER")
     print("="*50)
@@ -53,6 +56,7 @@ def explore_fund_master(df):
             print(df[col].dropna().unique()[:20])  # Show up to 20
 
 def validate_amfi_codes(fund_master, nav_history):
+    """Check for missing or extra AMFI scheme codes between fund_master and nav_history."""
     print("\n" + "="*50)
     print("VALIDATING AMFI SCHEME CODES")
     print("="*50)
